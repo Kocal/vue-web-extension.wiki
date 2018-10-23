@@ -7,6 +7,8 @@ $ npm run watch:dev
 $ yarn watch:dev
 ```
 
+**Note:** Hot Module Reload only works for your background entry, at the moment, it is not possible to use it for your popup/options pages.
+
 # Using Vue Devtools on your popup
 
 By default, you can't use [Vue Devtools](https://github.com/vuejs/vue-devtools) on your popup page because of [some reason](https://github.com/vuejs/vue-devtools/issues/120). 
@@ -72,7 +74,3 @@ You also need to update Content Security Policy of your extension. For this, upd
 After that, you can open your popup and normally you will see a message like `Connected to Vue.js devtools`. 
 
 To make your development easier, you can open your popup in a new tab: `chrome-extension://<extension id>/popup/popup.html`
-
-...
-
-...
