@@ -67,7 +67,11 @@ You also need to update Content Security Policy of your extension. For this, upd
 
 **Note 2:** you should disable and re-enable your extension in Chrome, to take care of `manifest.json` changes.
 
-....
+#### Opening your popup
+
+After that, you can open your popup and normally you will see a message like `Connected to Vue.js devtools`. 
+
+To make your development easier, you can open your popup in a new tab: `chrome-extension://<extension id>/popup/popup.html`
 
 ...
 
