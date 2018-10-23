@@ -21,7 +21,7 @@ Run `npm i -g @vue/devtools`, then run `vue-devtools`.
 
 A new window opens, copy the first `<script>` (it should be something like `<script src="http://localhost:8098"></script>`).
 
-Then inside your `src/popup/popup.html`, paste it in your `<head>`:
+Then update your `src/popup/popup.html` like this:
 
 ```diff
 <!DOCTYPE html>
@@ -30,12 +30,15 @@ Then inside your `src/popup/popup.html`, paste it in your `<head>`:
   <meta charset="UTF-8">
   <title>Title</title>
   <link rel="stylesheet" href="popup.css">
-+  <script src="http://localhost:8098"></script>
++ <% if (NODE_ENV === 'development') { %>
++   <!-- Load Vue Devtools remote ONLY in development -->
++   <script src="http://localhost:8098"></script>
++ <% } %>
 </head>
 ...
 ```
 
-**Note:** Be sure to use it during development ONLY. At the moment, you SHOULD manually remove this `<script>` when building for production!
+**Note:** Since [#336](https://github.com/Kocal/vue-web-extension/pull/336), it is now possible to use [EJS](http://ejs.co/) on HTML files. Also it automatically inject all environment variables (from `process.env`).
 
 ....
 
